@@ -16,6 +16,7 @@ h2{font-size:25px;color:var(--parch);margin:36px 0 16px}
 .d.on .b{transform:rotateY(-68deg)}.d.on .f{box-shadow:0 0 0 5px #8a6036,0 0 0 7px #2c1c10,0 0 30px 10px #f0b44a88}
 .d:active .f{scale:.95}
 .t{font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere;hyphens:auto}.d.on .t{color:#f3d481}
+.add{min-height:52px;width:100%;border:1px dashed var(--gold);border-radius:12px;background:none;color:var(--gold);font-family:var(--label);font-size:18px;margin-top:4px}.hint{color:var(--soft);margin:0 0 14px}#eg:not(:empty){margin-bottom:20px}
 .s1{--c:#4e7838}.s2{--c:#8f3b28}.s3{--c:#3d6b76}.s4{--c:#b07f2a}.s5{--c:#5c4a70}
 .edit .b{animation:w .5s infinite alternate}@keyframes w{from{rotate:-2deg}to{rotate:2deg}}
 nav{position:fixed;inset:auto 0 0;background:#121914f2;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
@@ -30,19 +31,32 @@ const G=[["Für Mikerrys Witze",[["der-war-gut","Der war gut!"],["badumtss","Ba-
 const $=i=>document.getElementById(i),msg=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 let names={};try{names=JSON.parse(localStorage.emoteNamen||'{}')}catch{}
 const all=[];let n=0;
-for(const [h,l] of G){const H=document.createElement('h2');H.textContent=h;const g=document.createElement('div');g.className='g';
- for(const [id,t] of l){const b=document.createElement('button');b.className='d s'+(n++%5+1);b.innerHTML='<span class="f"><span class="b"></span></span><span class="t"></span>';b.lastChild.textContent=names[id]||t;b.onclick=()=>edit?ren(id,t,b):play(id,b);g.append(b);all.push([id,b])}
+for(const [h,l] of G){const H=document.createElement('h2');H.textContent=h;const g=document.createElement('div');g.className='g';if(h=='Klassiker')eigene();
+ for(const [id,t] of l){const b=tuer(id,t);b.onclick=()=>edit?ren(id,t,b):play(id,b);g.append(b);all.push([id,b])}
  $('r').append(H,g)}
+function tuer(id,t){const b=document.createElement('button');b.className='d s'+(n++%5+1);b.innerHTML='<span class="f"><span class="b"></span></span><span class="t"></span>';b.lastChild.textContent=names[id]||t;return b}
+// Eigene Sounds: bleiben nur auf diesem Gerät (IndexedDB), nichts wird hochgeladen
+function eigene(){const d=document.createElement('div');d.innerHTML='<h2>Eigene Sounds</h2><p class="hint">Bleiben nur auf diesem Handy.</p><div class="g" id="eg"></div><button class="add" id="add">Sound vom Handy laden</button><input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" multiple hidden>';$('r').append(d)}
+let dbp;const db=()=>dbp??=new Promise((ok,no)=>{const q=indexedDB.open('emotes',1);q.onupgradeneeded=()=>q.result.createObjectStore('s',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const tx=async(m,f)=>{const t=(await db()).transaction('s',m),q=f(t.objectStore('s'));return new Promise((ok,no)=>{t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+function zeig(o){const b=tuer(o.id,o.name);raw[o.id]=Promise.resolve(o.data);b.onclick=async()=>{if(!edit)return play(o.id,b);const v=prompt('Neuer Name? Zum Löschen das Feld leeren.',o.name);if(v===null)return;try{if(v.trim()){o.name=v.trim();await tx('readwrite',s=>s.put(o));b.lastChild.textContent=o.name}else{await tx('readwrite',s=>s.delete(o.id));b.remove();const i=all.findIndex(x=>x[0]==o.id);if(i>=0)all.splice(i,1)}}catch{msg('Das konnte ich nicht speichern.')}};$('eg').append(b);all.push([o.id,b])}
+async function laden(files){const bad=[];for(const f of files){try{const data=await f.arrayBuffer();await new OfflineAudioContext(1,1,44100).decodeAudioData(data.slice(0));
+  const o={id:'eigen-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim().slice(0,40)||'Sound',data};await tx('readwrite',s=>s.put(o));zeig(o)}catch{bad.push(f.name)}}
+ msg(bad.length?'Ging nicht: '+bad.join(', ')+'. Am besten klappt MP3.':'')}
+$('add').onclick=()=>$('file').click();$('file').onchange=async e=>{await laden([...e.target.files]);e.target.value=''};
 let ctx,edit=false,spam=false;const raw={},dec={},live=new Set();
 // Dateien gleich laden, damit der erste Druck sofort klingt
 const load=id=>raw[id]??=fetch('sounds/'+id+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete raw[id];throw e});
-(async()=>{for(const [id] of all)await load(id).catch(()=>{})})();
+navigator.storage?.persist?.().catch(()=>{});tx('readonly',s=>s.getAll()).then(l=>l.forEach(zeig)).catch(()=>{});
+(async()=>{for(const [id] of [...all])await load(id).catch(()=>{})})();
 async function play(id,b){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
  ctx??=new (window.AudioContext||webkitAudioContext)();if(ctx.state!='running')ctx.resume();
  if(!spam)halt();const my=++tick;
  try{const a=await(dec[id]??=load(id).then(x=>ctx.decodeAudioData(x.slice(0))));if(!spam&&my!=tick)return;
-  const s=ctx.createBufferSource(),o={s,b};s.buffer=a;const g=ctx.createGain();g.gain.value=.9;s.connect(g).connect(lim());
+  const s=ctx.createBufferSource(),o={s,b};s.buffer=a;const g=ctx.createGain();g.gain.value=id.startsWith('eigen-')?laut(a):.9;s.connect(g).connect(lim());
   live.add(o);b.classList.add('on');s.onended=()=>end(o);s.start();msg('')}catch{delete dec[id];msg('Der Sound lädt nicht. Prüf das Internet und tippe nochmal.')}}
+// gleicht die Lautstärke eigener Dateien an die übrigen an
+function laut(a){const x=a.getChannelData(0),w=a.sampleRate*.3|0;let m=0;for(let i=0;i<x.length;i+=w){let s=0,k=0;for(let j=i;j<i+w&&j<x.length;j+=4){s+=x[j]*x[j];k++}m=Math.max(m,Math.sqrt(s/k))}return Math.min(6,Math.max(.1,.22/(m||1)))}
 let tick=0,L;function lim(){if(!L){L=ctx.createDynamicsCompressor();L.threshold.value=-6;L.ratio.value=12;L.connect(ctx.destination)}return L}
 function end(o){live.delete(o);if(![...live].some(x=>x.b==o.b))o.b.classList.remove('on')}
 function halt(){tick++;for(const o of [...live]){o.s.onended=null;try{o.s.stop()}catch{}end(o)}}

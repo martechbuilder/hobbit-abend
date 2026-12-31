@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Jappins Sound Emotes</title><meta name="theme-color" content="#17201a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Emotes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya:ital,wght@0,400;0,600;0,800;1,400&family=Alegreya+SC:wght@500;700&display=swap" rel="stylesheet"><style>:root{--table:#17201a;--table-2:#202b23;--line:#3a4a3e;--on:#e6dcc1;--soft:#b3b8a6;--parch:#ece1c4;--parch-2:#ddcea7;--ink:#2a2118;--ink-soft:#5e4c37;--gold:#c9a24a;--ember:#b6452b;--display:"Uncial Antiqua","Luminari",Georgia,serif;--body:"Alegreya",Georgia,"Times New Roman",serif;--label:"Alegreya SC","Alegreya",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--table) radial-gradient(ellipse at 50% 0,var(--table-2),var(--table) 70%) no-repeat;color:var(--on);font:18px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+main{max-width:1000px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header h1{font-size:clamp(34px,9vw,60px);color:var(--gold)}header p{margin:8px 0 0;color:var(--soft);max-width:48ch}
+h2{font-size:25px;color:var(--parch);margin:36px 0 16px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:20px 12px}
+.d{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.f{position:relative;width:min(92px,100%);aspect-ratio:1;border-radius:50%;perspective:420px;background:radial-gradient(circle at 60% 55%,#ffe9a8,#e8a63c 45%,#6b3510 85%);box-shadow:0 0 0 5px #6d4a2b,0 0 0 7px #2c1c10,0 8px 14px 6px #0007}
+.b{position:absolute;inset:0;border-radius:50%;transform-origin:4% 50%;transition:transform .22s ease-out;background:radial-gradient(circle at 50% 50%,var(--mk) 0 5px,transparent 6px),repeating-linear-gradient(90deg,#0000 0 13px,#0004 13px 15px),var(--c);--mk:#e7c566;box-shadow:inset 0 0 0 3px #fff2,inset 0 -8px 14px #0005}
+.d.on .b{transform:rotateY(-68deg)}.d.on .f{box-shadow:0 0 0 5px #8a6036,0 0 0 7px #2c1c10,0 0 30px 10px #f0b44a88}
+.d:active .f{scale:.95}
+.t{font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere;hyphens:auto}.d.on .t{color:#f3d481}
+.s1{--c:#4e7838}.s2{--c:#8f3b28}.s3{--c:#3d6b76}.s4{--c:#b07f2a}.s5{--c:#5c4a70}
+.edit .b{animation:w .5s infinite alternate}@keyframes w{from{rotate:-2deg}to{rotate:2deg}}
+nav{position:fixed;inset:auto 0 0;background:#121914f2;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+nav button{flex:1;max-width:200px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#25322a;font-family:var(--label);font-size:18px;padding:4px 6px;line-height:1.1}
+nav button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}#stop{background:var(--ember);border-color:#d86a4d;color:#fff}
+#msg{color:#f3b08f;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.b{transition:none}.edit .b{animation:none}}
+</style></head><body><main><header><h1>Jappins Sound Emotes</h1><p>Für jeden Witz von Mikerry. Tippe auf eine Tür, und es macht Krach.</p><p id="msg" role="status" hidden></p></header><div id="r"></div></main>
+<nav><button id="stop">Stopp</button><button id="zuf">Zufall</button><button id="spam" aria-pressed="false">Spam-Modus</button><button id="ed" aria-pressed="false">Umbenennen</button></nav>
+<script>
+const G=[["Für Mikerrys Witze",[["der-war-gut","Der war gut!"],["badumtss","Ba-dum-tss"],["tusch","Trommelwirbel"],["airhorn","Airhorn"],["applaus","Applaus"],["fanfare","Fanfare"],["posaune","Trauriger Tusch"],["grillen","Grillen"],["buzzer","Buzzer"],["bruh","Bruuuh"]]],["Klassiker",[["vine-boom","Vine Boom"],["oof","Oof"],["fahhh","Fahhh"],["plankton","Plankton Aughhh"],["ay-67","Ay, 67!"],["oh-hell-no","Oh hell no"],["oh-yes-daddy","Oh yes, Daddy"],["love-me","Love me"],["diddy-party","Diddy Party"],["bark-fart","Bark Fart"],["schnarchen","Schnarchen"],["miaou","Miaou"],["du-bist-gut-genug","Du bist gut genug"],["oh-nee","Oh nee"],["no-no","No, no"],["pet-rat","Pet rat"],["sprachnachricht","WhatsApp"]]],["Der Trainer spricht",[["not-to-speak","I prefer not to speak"],["special-one","Special One"],["respect","Respect!"],["no-pressure","No pressure"],["mourinho","Mourinho"],["ohne-titel","Years without title"],["im-not","I’m not …"]]],["Aus Mittelerde",[["vorbei","Du kannst nicht vorbei"],["fruehstueck","Zweites Frühstück"],["kartoffeln","Kartoffeln!"],["verstoss","Verstoß!"],["horn","Schlachthorn"],["moria","Trommeln in der Tiefe"],["nazgul","Nazgûl"],["floete","Auenland-Flöte"]]]];
+const $=i=>document.getElementById(i),msg=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+let names={};try{names=JSON.parse(localStorage.emoteNamen||'{}')}catch{}
+const all=[];let n=0;
+for(const [h,l] of G){const H=document.createElement('h2');H.textContent=h;const g=document.createElement('div');g.className='g';
+ for(const [id,t] of l){const b=document.createElement('button');b.className='d s'+(n++%5+1);b.innerHTML='<span class="f"><span class="b"></span></span><span class="t"></span>';b.lastChild.textContent=names[id]||t;b.onclick=()=>edit?ren(id,t,b):play(id,b);g.append(b);all.push([id,b])}
+ $('r').append(H,g)}
+let ctx,edit=false,spam=false;const raw={},dec={},live=new Set();
+// Dateien gleich laden, damit der erste Druck sofort klingt
+const load=id=>raw[id]??=fetch('sounds/'+id+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete raw[id];throw e});
+(async()=>{for(const [id] of all)await load(id).catch(()=>{})})();
+async function play(id,b){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+ ctx??=new (window.AudioContext||webkitAudioContext)();if(ctx.state!='running')ctx.resume();
+ if(!spam)halt();const my=++tick;
+ try{const a=await(dec[id]??=load(id).then(x=>ctx.decodeAudioData(x.slice(0))));if(!spam&&my!=tick)return;
+  const s=ctx.createBufferSource(),o={s,b};s.buffer=a;const g=ctx.createGain();g.gain.value=.9;s.connect(g).connect(lim());
+  live.add(o);b.classList.add('on');s.onended=()=>end(o);s.start();msg('')}catch{delete dec[id];msg('Der Sound lädt nicht. Prüf das Internet und tippe nochmal.')}}
+let tick=0,L;function lim(){if(!L){L=ctx.createDynamicsCompressor();L.threshold.value=-6;L.ratio.value=12;L.connect(ctx.destination)}return L}
+function end(o){live.delete(o);if(![...live].some(x=>x.b==o.b))o.b.classList.remove('on')}
+function halt(){tick++;for(const o of [...live]){o.s.onended=null;try{o.s.stop()}catch{}end(o)}}
+function ren(id,t,b){const v=prompt('Wie soll der Sound heißen?',names[id]||t);if(v===null)return;if(v.trim())names[id]=v.trim();else delete names[id];b.lastChild.textContent=names[id]||t;try{localStorage.emoteNamen=JSON.stringify(names)}catch{}}
+$('stop').onclick=halt;$('zuf').onclick=()=>{const [id,b]=all[Math.random()*all.length|0];b.scrollIntoView({block:'center'});play(id,b)};
+$('spam').onclick=e=>{spam=!spam;e.currentTarget.setAttribute('aria-pressed',spam)};
+$('ed').onclick=e=>{edit=!edit;halt();document.body.classList.toggle('edit',edit);e.currentTarget.setAttribute('aria-pressed',edit);e.currentTarget.textContent=edit?'Fertig':'Umbenennen'};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
